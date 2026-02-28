@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="SRNMC Smart Alumni Management Portal – Connecting graduates with opportunities, mentors, and their alma mater.">
+    <title>SRNMC Smart Alumni Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ════════════════════════════════════════════════════════════
+     LOGIN PAGE
+     ════════════════════════════════════════════════════════════ -->
+    <div id="landing-page" class="page active">
+        <header class="login-header">
+            <div class="institution-branding">
+                <div class="jit-logo"><img src="download.png" alt="SRNMC Logo"></div>
+                <div class="institution-info">
+                    <h1>SRI S. RAMASWAMY NAIDU MEMORIAL COLLEGE (AUTONOMOUS)</h1>
+                    <p>Smart Alumni Management Portal</p>
+                    <small>Sattur, Virudhunagar – 626203, Tamil Nadu, India</small>
+                </div>
+            </div>
+        </header>
+        <main class="login-main">
+            <div class="unified-login-wrapper">
+                <div class="role-toggle">
+                    <button class="role-btn active" data-role="alumni" onclick="switchRole('alumni')">👨‍🎓
+                        Alumni</button>
+                    <button class="role-btn" data-role="admin" onclick="switchRole('admin')">🛡️ Administration</button>
+                    <div class="role-indicator"></div>
+                </div>
+                <!-- Alumni Form -->
+                <div class="role-form active" id="alumni-role-form">
+                    <div class="login-form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to access your alumni portal</p>
+                    </div>
+                    <form id="alumni-login-form" class="login-form" novalidate>
+                        <div class="form-group">
+                            <label class="form-label" for="alumni-email">Email Address</label>
+                            <input type="email" class="form-control" id="alumni-email"
+                                placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="alumni-password">Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" class="form-control" id="alumni-password"
+                                    placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle-btn"
+                                    onclick="togglePassword('alumni-password', this)"
+                                    aria-label="Toggle password visibility">
+                                    <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    <svg class="eye-off-icon hidden" xmlns="http://www.w3.org/2000/svg" width="20"
+                                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                                        <line x1="1" y1="1" x2="23" y2="23" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="alumni-login-error" class="error-message hidden"></div>
+                        <button type="submit" class="btn btn--primary btn--full-width" style="margin-top:8px">Sign In as
+                            Alumni</button>
+                        <div class="form-footer">
+                            <a href="#" class="text-link" onclick="event.preventDefault()">Forgot Password?</a>
+                            <a href="#" class="text-link" onclick="event.preventDefault()">Request Access</a>
+                        </div>
+                    </form>
+                </div>
+                <!-- Admin Form -->
+                <div class="role-form" id="admin-role-form">
+                    <div class="login-form-header">
+                        <h2>Administrator Login</h2>
+                        <p>Secure access for administration staff</p>
+                    </div>
+                    <form id="admin-login-form" class="login-form" novalidate>
+                        <div class="form-group">
+                            <label class="form-label" for="admin-email">Admin Email</label>
+                            <input type="email" class="form-control" id="admin-email" placeholder="admin@srnmc.edu.in"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="admin-password">Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" class="form-control" id="admin-password"
+                                    placeholder="Enter admin password" required>
+                                <button type="button" class="password-toggle-btn"
+                                    onclick="togglePassword('admin-password', this)"
+                                    aria-label="Toggle password visibility">
+                                    <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    <svg class="eye-off-icon hidden" xmlns="http://www.w3.org/2000/svg" width="20"
+                                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                                        <line x1="1" y1="1" x2="23" y2="23" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="admin-login-error" class="error-message hidden"></div>
+                        <button type="submit" class="btn btn--primary btn--full-width" style="margin-top:8px">Sign In as
+                            Admin</button>
+                        <div class="form-footer">
+                            <a href="#" class="text-link" onclick="event.preventDefault()">Forgot Password?</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════
+     ADMIN DASHBOARD
+     ════════════════════════════════════════════════════════════ -->
+    <div id="admin-dashboard-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="sidebar-logo"><img src="download.png" alt="SRNMC"></div>
+                    <h3>SRNMC Admin</h3>
+                </div>
+                <div class="sidebar-subtitle">Management Portal</div>
+                <button class="btn btn--outline btn--sm btn--full-width" id="admin-logout">⬅ Sign Out</button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="menu-item active" data-view="admin-dashboard" data-role="admin"><span
+                            class="menu-icon">📊</span> Dashboard</a></li>
+                <li><a href="#" class="menu-item" data-view="admin-directory" data-role="admin"><span
+                            class="menu-icon">👥</span> Alumni Directory</a></li>
+                <li><a href="#" class="menu-item" data-view="admin-documents" data-role="admin"><span
+                            class="menu-icon">📄</span> Documents</a></li>
+                <li><a href="#" class="menu-item" data-view="admin-events" data-role="admin"><span
+                            class="menu-icon">📅</span> Events</a></li>
+                <li><a href="#" class="menu-item" data-view="admin-jobs" data-role="admin"><span
+                            class="menu-icon">💼</span> Job Board</a></li>
+                <li><a href="#" class="menu-item" data-view="admin-mentorship" data-role="admin"><span
+                            class="menu-icon">🤝</span> Mentorship</a></li>
+                <li><a href="#" class="menu-item" data-view="admin-achievements" data-role="admin"><span
+                            class="menu-icon">🏆</span> Achievements</a></li>
+                <li><a href="#" class="menu-item" data-view="admin-map" data-role="admin"><span
+                            class="menu-icon">🌍</span> Alumni Map</a></li>
+                <li><a href="#" class="menu-item" data-view="admin-fundraising" data-role="admin"><span
+                            class="menu-icon">💰</span> Fundraising</a></li>
+                <li><a href="#" class="menu-item" data-view="admin-communications" data-role="admin"><span
+                            class="menu-icon">💬</span> Communication</a></li>
+                <li><a href="#" class="menu-item" data-view="admin-ai-assistant" data-role="admin"><span
+                            class="menu-icon">🤖</span> AI Assistant</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar">A</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">Administrator</div>
+                        <div class="sidebar-user-role">Admin</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="sidebar-overlay" onclick="closeMobileSidebar()"></div>
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="hamburger-btn" onclick="toggleMobileSidebar()" aria-label="Open menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div>
+                        <div class="page-title" id="admin-page-title">Dashboard</div>
+                        <div class="page-breadcrumb">SRNMC Alumni Portal</div>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-search">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Search..." id="admin-global-search">
+                    </div>
+                    <div class="topbar-icon-btn" title="Notifications">🔔<span class="notif-badge">3</span></div>
+                    <div class="topbar-profile">
+                        <div class="topbar-avatar">A</div>
+                        <div>
+                            <div class="topbar-name">Administrator</div>
+                            <div class="topbar-role-tag">Admin</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="content-area">
+
+                <!-- Admin Dashboard View -->
+                <div id="admin-dashboard-view" class="view active">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">📊 Analytics Dashboard</div>
+                            <div class="view-subtitle">Real-time overview of alumni platform</div>
+                        </div>
+                        <div class="view-actions">
+                            <button class="btn btn--outline btn--sm" onclick="exportReport()">📥 Export Report</button>
+                        </div>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <h3 id="total-alumni">5</h3>
+                            <p>Total Alumni</p><span class="stat-trend up">↑ 12% this month</span>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📄</div>
+                            <h3 id="pending-documents">3</h3>
+                            <p>Pending Documents</p><span class="stat-trend down">Needs review</span>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <h3 id="active-events">3</h3>
+                            <p>Upcoming Events</p><span class="stat-trend up">↑ 1 new</span>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <h3 id="total-donations">₹1,25,000</h3>
+                            <p>Total Fundraising</p><span class="stat-trend up">↑ 8% growth</span>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>📈 Platform Growth Analytics</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-bar-wrap" id="admin-bar-chart">
+                                    <div class="chart-bar-row"><span class="chart-bar-label">Alumni</span>
+                                        <div class="chart-bar-track">
+                                            <div class="chart-bar-fill" style="width:0%" data-target="65%"></div>
+                                        </div><span class="chart-bar-val">65%</span>
+                                    </div>
+                                    <div class="chart-bar-row"><span class="chart-bar-label">Documents</span>
+                                        <div class="chart-bar-track">
+                                            <div class="chart-bar-fill" style="width:0%" data-target="48%"></div>
+                                        </div><span class="chart-bar-val">48%</span>
+                                    </div>
+                                    <div class="chart-bar-row"><span class="chart-bar-label">Events</span>
+                                        <div class="chart-bar-track">
+                                            <div class="chart-bar-fill" style="width:0%" data-target="80%"></div>
+                                        </div><span class="chart-bar-val">80%</span>
+                                    </div>
+                                    <div class="chart-bar-row"><span class="chart-bar-label">Jobs</span>
+                                        <div class="chart-bar-track">
+                                            <div class="chart-bar-fill" style="width:0%" data-target="55%"></div>
+                                        </div><span class="chart-bar-val">55%</span>
+                                    </div>
+                                    <div class="chart-bar-row"><span class="chart-bar-label">Donations</span>
+                                        <div class="chart-bar-track">
+                                            <div class="chart-bar-fill" style="width:0%" data-target="72%"></div>
+                                        </div><span class="chart-bar-val">72%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>📋 Document Status</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="donut-container">
+                                    <svg class="donut-svg" width="100" height="100" viewBox="0 0 36 36">
+                                        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#E2E8F0"
+                                            stroke-width="3.8" />
+                                        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#10B981" stroke-width="3.8"
+                                            stroke-dasharray="33 67" stroke-dashoffset="25"
+                                            transform="rotate(-90 18 18)" />
+                                        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#F59E0B" stroke-width="3.8"
+                                            stroke-dasharray="67 33" stroke-dashoffset="-8"
+                                            transform="rotate(-90 18 18)" />
+                                    </svg>
+                                    <div class="donut-legend">
+                                        <div class="donut-legend-item">
+                                            <div class="donut-dot" style="background:#10B981"></div>Approved (1)
+                                        </div>
+                                        <div class="donut-legend-item">
+                                            <div class="donut-dot" style="background:#F59E0B"></div>Pending (2)
+                                        </div>
+                                        <div class="donut-legend-item">
+                                            <div class="donut-dot" style="background:#EF4444"></div>Rejected (0)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>⚡ Recent Platform Activities</h3>
+                        </div>
+                        <div class="card__body" id="admin-activities">
+                            <div class="activity-item">
+                                <div class="activity-dot"></div>Babu Prasanth N uploaded degree certificate<span
+                                    class="activity-time">2h ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot"></div>Krishna Ram B sent a message<span
+                                    class="activity-time">3h
+                                    ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot"></div>New job posting added by Tech Solutions Ltd<span
+                                    class="activity-time">5h ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot"></div>Annual Alumni Meet registrations opened<span
+                                    class="activity-time">1d ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot"></div>Mani P completed mentorship session<span
+                                    class="activity-time">2d ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Alumni Directory -->
+                <div id="admin-directory-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">👥 Alumni Directory</div>
+                            <div class="view-subtitle">Manage and view all registered alumni</div>
+                        </div>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-input-wrap"><input type="text" placeholder="Search alumni by name..."
+                                id="alumni-search-input"><span class="search-icon">🔍</span></div>
+                        <select class="form-control" id="alumni-dept-filter" style="height:40px;max-width:180px">
+                            <option value="all">All Departments</option>
+                            <option value="CS">Computer Science</option>
+                            <option value="IT">Information Tech</option>
+                            <option value="ECE">Electronics</option>
+                            <option value="Mech">Mechanical</option>
+                        </select>
+                        <select class="form-control" id="alumni-year-filter" style="height:40px;max-width:150px">
+                            <option value="all">All Years</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                        </select>
+                    </div>
+                    <div class="directory-grid" id="alumni-directory-grid"></div>
+                </div>
+
+                <!-- Admin Documents View -->
+                <div id="admin-documents-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">📄 Document Management</div>
+                            <div class="view-subtitle">Review and approve alumni documents</div>
+                        </div>
+                        <div class="view-actions">
+                            <button class="btn btn--outline btn--sm" id="bulk-approve-btn">✅ Bulk Approve</button>
+                            <button class="btn btn--secondary btn--sm" id="export-documents-btn">📥 Export</button>
+                        </div>
+                    </div>
+                    <div class="documents-layout">
+                        <div class="documents-panel">
+                            <div class="panel-header">
+                                <h3>📋 Documents</h3><select class="form-control" id="document-filter"
+                                    style="height:36px;width:auto">
+                                    <option value="all">All</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="rejected">Rejected</option>
+                                </select>
+                            </div>
+                            <div class="documents-list" id="admin-documents-list"></div>
+                        </div>
+                        <div class="document-details-panel">
+                            <div class="panel-header">
+                                <h3>📄 Document Details</h3>
+                            </div>
+                            <div id="document-details-content">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📄</div>
+                                    <p>Select a document to review</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Events View -->
+                <div id="admin-events-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">📅 Events Management</div>
+                            <div class="view-subtitle">Manage and create alumni events</div>
+                        </div>
+                        <button class="btn btn--primary btn--sm" id="add-event-btn">+ Add Event</button>
+                    </div>
+                    <div class="events-grid" id="admin-events-grid"></div>
+                </div>
+
+                <!-- Admin Jobs View -->
+                <div id="admin-jobs-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">💼 Job Board Management</div>
+                            <div class="view-subtitle">Post and manage job opportunities</div>
+                        </div>
+                        <button class="btn btn--primary btn--sm" id="add-job-btn">+ Post Job</button>
+                    </div>
+                    <div class="jobs-grid" id="admin-jobs-grid"></div>
+                </div>
+
+                <!-- Admin Mentorship View -->
+                <div id="admin-mentorship-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">🤝 Mentorship Program</div>
+                            <div class="view-subtitle">AI-powered mentor-mentee matching</div>
+                        </div>
+                    </div>
+                    <div class="mentor-grid" id="admin-mentor-grid"></div>
+                </div>
+
+                <!-- Admin Achievements View -->
+                <div id="admin-achievements-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">🏆 Achievement Showcase</div>
+                            <div class="view-subtitle">Celebrate alumni accomplishments</div>
+                        </div>
+                        <button class="btn btn--primary btn--sm" onclick="openAddAchievementModal()">+ Add
+                            Achievement</button>
+                    </div>
+                    <div class="achievements-grid" id="admin-achievements-grid"></div>
+                </div>
+
+                <!-- Admin Alumni Map View -->
+                <div id="admin-map-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">🌍 Global Alumni Map</div>
+                            <div class="view-subtitle">Visualize alumni distribution across India</div>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <div class="map-header">
+                            <h3 style="font-size:15px;font-weight:700">Alumni Locations</h3><span
+                                style="font-size:13px;color:var(--text-muted)">Click pins to view alumni info</span>
+                        </div>
+                        <div class="map-area" style="height:420px;padding:20px" id="alumni-map-area">
+                            <svg class="map-svg" viewBox="0 0 800 500" id="india-map-svg" style="max-height:380px">
+                                <!-- Simplified India outline -->
+                                <path
+                                    d="M 300 60 L 420 55 L 500 80 L 540 130 L 560 180 L 570 240 L 540 300 L 510 360 L 470 410 L 430 440 L 400 460 L 370 440 L 330 400 L 300 350 L 270 300 L 250 240 L 240 180 L 260 120 Z"
+                                    fill="rgba(30,41,59,0.8)" stroke="rgba(6,182,212,0.4)" stroke-width="2" />
+                                <!-- State borders simplified -->
+                                <path d="M 300 180 L 400 160 L 500 180 M 300 240 L 560 240 M 350 300 L 510 300"
+                                    stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
+                                <!-- Alumni pins will be added by JS -->
+                                <g id="map-pins"></g>
+                            </svg>
+                            <div class="map-tooltip" id="map-tooltip"></div>
+                        </div>
+                        <div class="map-stats">
+                            <div class="map-stat-item">
+                                <div class="map-stat-val">5</div>
+                                <div class="map-stat-label">Total Alumni</div>
+                            </div>
+                            <div class="map-stat-item">
+                                <div class="map-stat-val">4</div>
+                                <div class="map-stat-label">Cities</div>
+                            </div>
+                            <div class="map-stat-item">
+                                <div class="map-stat-val">3</div>
+                                <div class="map-stat-label">States</div>
+                            </div>
+                            <div class="map-stat-item">
+                                <div class="map-stat-val">5</div>
+                                <div class="map-stat-label">Industries</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Fundraising View -->
+                <div id="admin-fundraising-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">💰 Fundraising Analytics</div>
+                        </div>
+                    </div>
+                    <div class="fundraising-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">💵</div>
+                            <h3>₹1,25,000</h3>
+                            <p>Total Donations</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <h3>₹5,000</h3>
+                            <p>Average Donation</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🧑</div>
+                            <h3>25</h3>
+                            <p>Total Donors</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📢</div>
+                            <h3>3</h3>
+                            <p>Active Campaigns</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>💳 UPI Payment Details</h3>
+                        </div>
+                        <div class="card__body">
+                            <p style="font-size:14px;margin-bottom:8px"><strong>UPI ID:</strong>
+                                dharanikaviya0607@okhdfcbank</p>
+                            <p style="font-size:13px;color:var(--text-muted)">Share this UPI ID with alumni for
+                                donations. QR code can be generated from any UPI app.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Communications View -->
+                <div id="admin-communications-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">💬 Communication Hub</div>
+                            <div class="view-subtitle">Chat with alumni in real-time</div>
+                        </div><span class="online-count">4 online</span>
+                    </div>
+                    <div class="communications-layout">
+                        <div class="chat-sidebar">
+                            <div class="chat-header">
+                                <h3>Active Conversations</h3>
+                            </div>
+                            <div class="chat-list" id="admin-chat-list"></div>
+                        </div>
+                        <div class="chat-main">
+                            <div class="chat-header" id="current-chat-header">
+                                <h3 style="color:var(--text-muted);font-weight:400">Select a conversation</h3>
+                            </div>
+                            <div class="chat-messages" id="admin-chat-messages">
+                                <div class="welcome-message">
+                                    <p style="font-size:32px;margin-bottom:12px">💬</p>
+                                    <p>Select an alumni conversation to begin</p>
+                                </div>
+                            </div>
+                            <div class="chat-input-area" id="admin-chat-input-area">
+                                <input type="text" class="form-control" id="admin-chat-input"
+                                    placeholder="Type a message..." disabled>
+                                <button class="btn btn--outline btn--sm" id="admin-emoji-btn">😊</button>
+                                <button class="btn btn--primary btn--sm" id="admin-send-btn">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin AI Assistant View -->
+                <div id="admin-ai-assistant-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">🤖 AI Assistant</div>
+                            <div class="view-subtitle">Smart admin command center</div>
+                        </div>
+                        <div class="ai-admin-stats-mini">
+                            <span class="ai-stat-pill">📊 <strong id="ai-total-queries">147</strong> Queries</span>
+                            <span class="ai-stat-pill">✅ <strong>96%</strong> Success</span>
+                            <span class="ai-stat-pill">🕐 <strong>24</strong> Today</span>
+                        </div>
+                    </div>
+                    <div class="srnmc-chatbot-wrapper">
+                        <div class="srnmc-chat-window" id="admin-chat-window">
+                            <div class="srnmc-chat-header">
+                                <div class="srnmc-chat-bot-info">
+                                    <div class="srnmc-bot-avatar">🤖</div>
+                                    <div>
+                                        <div class="srnmc-bot-name">SRNMC Admin AI</div>
+                                        <div class="srnmc-bot-status"><span
+                                                class="srnmc-status-dot"></span>Administrator Mode</div>
+                                    </div>
+                                </div>
+                                <button class="srnmc-clear-btn" onclick="clearAIChat('admin')"
+                                    title="Clear">🗑️</button>
+                            </div>
+                            <div class="srnmc-messages" id="admin-ai-messages"></div>
+                            <div class="srnmc-typing-indicator hidden" id="admin-typing">
+                                <div class="srnmc-typing-avatar">🤖</div>
+                                <div class="srnmc-typing-dots"><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="srnmc-quick-actions" id="admin-quick-actions">
+                                <button class="srnmc-quick-btn admin-quick" onclick="aiQuickAction('admin','alumni')">👥
+                                    Alumni</button>
+                                <button class="srnmc-quick-btn admin-quick"
+                                    onclick="aiQuickAction('admin','pending')">📋 Pending</button>
+                                <button class="srnmc-quick-btn admin-quick"
+                                    onclick="aiQuickAction('admin','analytics')">📈 Analytics</button>
+                                <button class="srnmc-quick-btn admin-quick"
+                                    onclick="aiQuickAction('admin','broadcast')">📢 Broadcast</button>
+                                <button class="srnmc-quick-btn admin-quick" onclick="aiQuickAction('admin','help')">❓
+                                    Help</button>
+                            </div>
+                            <div class="srnmc-input-area">
+                                <input type="text" class="srnmc-chat-input" id="admin-ai-input"
+                                    placeholder="Ask anything — manage alumni, view stats...">
+                                <button class="srnmc-send-btn" id="admin-ai-send"><svg width="18" height="18"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="22" y1="2" x2="11" y2="13" />
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                    </svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /content-area -->
+        </main>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════
+     ALUMNI DASHBOARD
+     ════════════════════════════════════════════════════════════ -->
+    <div id="alumni-dashboard-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="sidebar-logo"><img src="download.png" alt="SRNMC"></div>
+                    <h3>Alumni Portal</h3>
+                </div>
+                <div id="alumni-welcome"></div>
+                <button class="btn btn--outline btn--sm btn--full-width" id="alumni-logout">⬅ Sign Out</button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="menu-item active" data-view="alumni-dashboard" data-role="alumni"><span
+                            class="menu-icon">📊</span> Dashboard</a></li>
+                <li><a href="#" class="menu-item" data-view="alumni-directory" data-role="alumni"><span
+                            class="menu-icon">👥</span> Alumni Network</a></li>
+                <li><a href="#" class="menu-item" data-view="alumni-documents" data-role="alumni"><span
+                            class="menu-icon">📄</span> My Documents</a></li>
+                <li><a href="#" class="menu-item" data-view="alumni-events" data-role="alumni"><span
+                            class="menu-icon">📅</span> Events</a></li>
+                <li><a href="#" class="menu-item" data-view="alumni-jobs" data-role="alumni"><span
+                            class="menu-icon">💼</span> Job Board</a></li>
+                <li><a href="#" class="menu-item" data-view="alumni-mentorship" data-role="alumni"><span
+                            class="menu-icon">🤝</span> Find Mentor</a></li>
+                <li><a href="#" class="menu-item" data-view="alumni-achievements" data-role="alumni"><span
+                            class="menu-icon">🏆</span> Achievements</a></li>
+                <li><a href="#" class="menu-item" data-view="alumni-map" data-role="alumni"><span
+                            class="menu-icon">🌍</span> Alumni Map</a></li>
+                <li><a href="#" class="menu-item" data-view="alumni-fundraising" data-role="alumni"><span
+                            class="menu-icon">💰</span> Fundraising</a></li>
+                <li><a href="#" class="menu-item" data-view="alumni-communications" data-role="alumni"><span
+                            class="menu-icon">💬</span> Communication</a></li>
+                <li><a href="#" class="menu-item" data-view="alumni-ai-assistant" data-role="alumni"><span
+                            class="menu-icon">🤖</span> AI Assistant</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar" id="alumni-sidebar-avatar">A</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name" id="alumni-sidebar-name">Alumni</div>
+                        <div class="sidebar-user-role">Alumni Member</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="sidebar-overlay" onclick="closeMobileSidebar()"></div>
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="hamburger-btn" onclick="toggleMobileSidebar()" aria-label="Open menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div>
+                        <div class="page-title" id="alumni-page-title">Dashboard</div>
+                        <div class="page-breadcrumb">SRNMC Alumni Portal</div>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-search">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Search..." id="alumni-global-search">
+                    </div>
+                    <div class="topbar-icon-btn" title="Notifications">🔔<span class="notif-badge">2</span></div>
+                    <div class="topbar-profile">
+                        <div class="topbar-avatar" id="alumni-topbar-avatar">A</div>
+                        <div>
+                            <div class="topbar-name" id="alumni-topbar-name">Alumni</div>
+                            <div class="topbar-role-tag">alumni</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="content-area">
+
+                <!-- Alumni Dashboard View -->
+                <div id="alumni-dashboard-view" class="view active">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title" id="alumni-dash-greeting">Welcome Back 👋</div>
+                            <div class="view-subtitle">Here's your activity overview</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📄</div>
+                            <h3 id="my-documents">2</h3>
+                            <p>My Documents</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏳</div>
+                            <h3 id="pending-approvals">1</h3>
+                            <p>Pending Approvals</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <h3 id="upcoming-events">3</h3>
+                            <p>Upcoming Events</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💼</div>
+                            <h3 id="job-applications">0</h3>
+                            <p>Applications</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>⚡ My Recent Activities</h3>
+                        </div>
+                        <div class="card__body" id="alumni-activities">
+                            <div class="activity-item">
+                                <div class="activity-dot"></div>Document uploaded successfully<span
+                                    class="activity-time">1h ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot"></div>Resume approved by admin<span class="activity-time">2d
+                                    ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot"></div>Message from admin received<span
+                                    class="activity-time">3d ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot"></div>Registered for Annual Alumni Meet<span
+                                    class="activity-time">5d ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alumni Network Directory -->
+                <div id="alumni-directory-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">👥 Alumni Network</div>
+                            <div class="view-subtitle">Connect with your fellow alumni</div>
+                        </div>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-input-wrap"><input type="text" placeholder="Search alumni..."
+                                id="alumni-net-search"><span class="search-icon">🔍</span></div>
+                    </div>
+                    <div class="directory-grid" id="alumni-network-grid"></div>
+                </div>
+
+                <!-- Alumni Documents View -->
+                <div id="alumni-documents-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">📄 My Documents</div>
+                            <div class="view-subtitle">Manage your uploaded documents</div>
+                        </div>
+                    </div>
+                    <div class="documents-layout">
+                        <div class="documents-panel">
+                            <div class="panel-header">
+                                <h3>📋 My Files</h3><select class="form-control" id="alumni-document-filter"
+                                    style="height:36px;width:auto">
+                                    <option value="all">All</option>
+                                    <option value="Academic Certificates">Academic</option>
+                                    <option value="Identity Documents">Identity</option>
+                                    <option value="Resumes &amp; CVs">Resumes</option>
+                                    <option value="Other Documents">Other</option>
+                                </select>
+                            </div>
+                            <div class="documents-list" id="alumni-documents-list">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📄</div>
+                                    <p>No documents yet</p>
+                                    <p class="empty-subtitle">Upload your first document →</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="upload-panel">
+                            <div class="panel-header">
+                                <h3>📤 Upload Document</h3>
+                            </div>
+                            <div class="upload-form-container dashboard-form">
+                                <form id="document-upload-form">
+                                    <div class="form-group"><label class="form-label">Document Title</label><input
+                                            type="text" class="form-control" id="document-title"
+                                            placeholder="e.g. Degree Certificate" required></div>
+                                    <div class="form-group"><label class="form-label">Category</label><select
+                                            class="form-control" id="document-category" required>
+                                            <option value="">Select category</option>
+                                            <option value="Academic Certificates">Academic Certificates</option>
+                                            <option value="Identity Documents">Identity Documents</option>
+                                            <option value="Resumes &amp; CVs">Resumes &amp; CVs</option>
+                                            <option value="Other Documents">Other Documents</option>
+                                        </select></div>
+                                    <div class="form-group"><label class="form-label">File (PDF or JPG)</label><input
+                                            type="file" class="form-control" id="document-file" accept=".pdf,.jpg,.jpeg"
+                                            required><small class="form-help">Max size: 10MB</small></div>
+                                    <button type="submit" class="btn btn--primary btn--full-width">📤 Upload
+                                        Document</button>
+                                </form>
+                                <div id="upload-progress" class="upload-progress hidden">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+                                    </div>
+                                    <p id="progress-text">Uploading...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alumni Events View -->
+                <div id="alumni-events-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">📅 Upcoming Events</div>
+                            <div class="view-subtitle">Register for alumni events and programs</div>
+                        </div>
+                    </div>
+                    <div class="events-grid" id="alumni-events-grid"></div>
+                </div>
+
+                <!-- Alumni Jobs View -->
+                <div id="alumni-jobs-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">💼 Job Opportunities</div>
+                            <div class="view-subtitle">Browse and apply for career opportunities</div>
+                        </div>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-input-wrap"><input type="text" placeholder="Search jobs..."
+                                id="alumni-job-search"><span class="search-icon">🔍</span></div>
+                        <select class="form-control" id="alumni-job-location" style="height:40px;max-width:160px">
+                            <option value="all">All Locations</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Coimbatore">Coimbatore</option>
+                            <option value="Bangalore">Bangalore</option>
+                        </select>
+                    </div>
+                    <div class="jobs-grid" id="alumni-jobs-grid"></div>
+                </div>
+
+                <!-- Alumni Mentorship View -->
+                <div id="alumni-mentorship-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">🤝 Find a Mentor</div>
+                            <div class="view-subtitle">AI-matched mentors based on your profile</div>
+                        </div>
+                    </div>
+                    <div class="mentor-grid" id="alumni-mentor-grid"></div>
+                </div>
+
+                <!-- Alumni Achievements View -->
+                <div id="alumni-achievements-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">🏆 Achievement Showcase</div>
+                            <div class="view-subtitle">Inspiring stories from SRNMC alumni</div>
+                        </div>
+                    </div>
+                    <div class="achievements-grid" id="alumni-achievements-grid"></div>
+                </div>
+
+                <!-- Alumni Map View -->
+                <div id="alumni-map-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">🌍 Alumni World Map</div>
+                            <div class="view-subtitle">See where our alumni are making an impact</div>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <div class="map-header">
+                            <h3 style="font-size:15px;font-weight:700">Alumni Across India</h3><span
+                                style="font-size:13px;color:var(--text-muted)">Click pins for details</span>
+                        </div>
+                        <div class="map-area" style="height:420px;padding:20px" id="alumni-map-area-view">
+                            <svg class="map-svg" viewBox="0 0 800 500" style="max-height:380px">
+                                <path
+                                    d="M 300 60 L 420 55 L 500 80 L 540 130 L 560 180 L 570 240 L 540 300 L 510 360 L 470 410 L 430 440 L 400 460 L 370 440 L 330 400 L 300 350 L 270 300 L 250 240 L 240 180 L 260 120 Z"
+                                    fill="rgba(30,41,59,0.8)" stroke="rgba(6,182,212,0.4)" stroke-width="2" />
+                                <path d="M 300 180 L 400 160 L 500 180 M 300 240 L 560 240 M 350 300 L 510 300"
+                                    stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
+                                <g id="alumni-map-pins-view"></g>
+                            </svg>
+                        </div>
+                        <div class="map-stats">
+                            <div class="map-stat-item">
+                                <div class="map-stat-val">5</div>
+                                <div class="map-stat-label">Total Alumni</div>
+                            </div>
+                            <div class="map-stat-item">
+                                <div class="map-stat-val">4</div>
+                                <div class="map-stat-label">Cities</div>
+                            </div>
+                            <div class="map-stat-item">
+                                <div class="map-stat-val">3</div>
+                                <div class="map-stat-label">States</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alumni Fundraising View -->
+                <div id="alumni-fundraising-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">💰 Support SRNMC</div>
+                            <div class="view-subtitle">Help fund scholarships and campus development</div>
+                        </div>
+                    </div>
+                    <div class="fundraising-info">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>💰 Donate to SRNMC</h3>
+                            </div>
+                            <div class="card__body">
+                                <p style="margin-bottom:16px;color:var(--text-secondary);font-size:14px">Support your
+                                    alma mater by contributing to scholarships, infrastructure, and student programs.
+                                </p>
+                                <p style="font-size:15px;margin-bottom:20px"><strong>UPI ID:</strong>
+                                    dharanikaviya0607@okhdfcbank</p>
+                                <div style="display:flex;gap:20px;flex-wrap:wrap">
+                                    <div
+                                        style="text-align:center;padding:16px 24px;background:var(--bg);border-radius:var(--radius-lg);border:1px solid var(--border)">
+                                        <div style="font-size:24px;font-weight:800;color:var(--cyan-dark)">₹1,25,000
+                                        </div>
+                                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Total Raised
+                                        </div>
+                                    </div>
+                                    <div
+                                        style="text-align:center;padding:16px 24px;background:var(--bg);border-radius:var(--radius-lg);border:1px solid var(--border)">
+                                        <div style="font-size:24px;font-weight:800;color:var(--cyan-dark)">25</div>
+                                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Contributors
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alumni Communications View -->
+                <div id="alumni-communications-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">💬 Communication</div>
+                            <div class="view-subtitle">Chat with the administration</div>
+                        </div>
+                    </div>
+                    <div class="communications-layout single-chat">
+                        <div class="chat-main">
+                            <div class="chat-header">
+                                <div class="chat-user">
+                                    <div class="avatar admin-avatar">A</div>
+                                    <div class="user-info">
+                                        <h3>Administration</h3><span class="status online">● Online</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-messages" id="alumni-chat-messages"></div>
+                            <div class="chat-input-area">
+                                <input type="text" class="form-control" id="alumni-chat-input"
+                                    placeholder="Type a message...">
+                                <button class="btn btn--outline btn--sm" id="alumni-emoji-btn">😊</button>
+                                <button class="btn btn--primary btn--sm" id="alumni-send-btn">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alumni AI Assistant View -->
+                <div id="alumni-ai-assistant-view" class="view">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <div class="view-title">🤖 AI Assistant</div>
+                            <div class="view-subtitle">Your personal SRNMC guide</div>
+                        </div>
+                    </div>
+                    <div class="srnmc-chatbot-wrapper">
+                        <div class="srnmc-chat-window" id="alumni-chat-window">
+                            <div class="srnmc-chat-header">
+                                <div class="srnmc-chat-bot-info">
+                                    <div class="srnmc-bot-avatar">🤖</div>
+                                    <div>
+                                        <div class="srnmc-bot-name">SRNMC AI Assistant</div>
+                                        <div class="srnmc-bot-status"><span class="srnmc-status-dot"></span>Online</div>
+                                    </div>
+                                </div>
+                                <button class="srnmc-clear-btn" onclick="clearAIChat('alumni')"
+                                    title="Clear">🗑️</button>
+                            </div>
+                            <div class="srnmc-messages" id="alumni-ai-messages"></div>
+                            <div class="srnmc-typing-indicator hidden" id="alumni-typing">
+                                <div class="srnmc-typing-avatar">🤖</div>
+                                <div class="srnmc-typing-dots"><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="srnmc-quick-actions" id="alumni-quick-actions">
+                                <button class="srnmc-quick-btn" onclick="aiQuickAction('alumni','events')">📅
+                                    Events</button>
+                                <button class="srnmc-quick-btn" onclick="aiQuickAction('alumni','documents')">📄
+                                    Documents</button>
+                                <button class="srnmc-quick-btn" onclick="aiQuickAction('alumni','jobs')">💼
+                                    Jobs</button>
+                                <button class="srnmc-quick-btn" onclick="aiQuickAction('alumni','profile')">👤
+                                    Profile</button>
+                                <button class="srnmc-quick-btn" onclick="aiQuickAction('alumni','help')">❓ Help</button>
+                            </div>
+                            <div class="srnmc-input-area">
+                                <input type="text" class="srnmc-chat-input" id="alumni-ai-input"
+                                    placeholder="Ask me anything about SRNMC...">
+                                <button class="srnmc-send-btn" id="alumni-ai-send"><svg width="18" height="18"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="22" y1="2" x2="11" y2="13" />
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                    </svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /content-area -->
+        </main>
+    </div>
+
+    <!-- ── TOAST CONTAINER ── -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ── MODAL ── -->
+    <div class="modal-backdrop hidden" id="modal-backdrop">
+        <div class="modal" id="main-modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
